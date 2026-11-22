@@ -1,18 +1,18 @@
-# SigmaOS-SigmaOS-theme-engine Component Wiki
+# SigmaOS-theme-engine Component Wiki
 
 ## Overview
-SigmaOS-SigmaOS-theme-engine provides Theme engine component for SigmaOS for the SigmaOS operating system. It demonstrates the subsystem and integration within the SigmaOS ecosystem, following the principles of clear abstraction and deterministic initialization.
+SigmaOS-theme-engine provides component for the SigmaOS operating system. It demonstrates the subsystem and integration within the SigmaOS ecosystem, following the principles of clear abstraction and deterministic initialization.
 
 ## Principles
-- Single Responsibility
-- SigmaOS-theme-engine Abstraction
-- Fail-Fast on SigmaOS-theme-engine Initialization Errors
-- Deterministic SigmaOS-theme-engine Setup
-- Clear Abstraction Over SigmaOS-theme-engine APIs
-- Composition over Inheritance for SigmaOS-theme-engine extensions
+- **Single Responsibility**: Each component has a single well-defined purpose
+- **SigmaOS-theme-engine Abstraction**: Clear abstraction over the component's APIs and functionality
+- **Fail-Fast on SigmaOS-theme-engine Initialization Errors**: Fail-fast principle for initialization errors
+- **Deterministic SigmaOS-theme-engine Setup**: Deterministic initialization and configuration
+- **Clear Abstraction Over SigmaOS-theme-engine APIs**: Well-defined, clear APIs
+- **Composition over Inheritance for SigmaOS-theme-engine extensions**: Use composition patterns for extensions
 
 ## Architecture
-SigmaOS-SigmaOS-theme-engine follows a SigmaOS-theme-engine pattern:
+SigmaOS-theme-engine follows a SigmaOS-theme-engine pattern:
 - **SigmaOS-theme-engine Core**: Provides SigmaOS-theme-engine support, SigmaOS-theme-engine management, and SigmaOS-theme-engine tracking
 - **Management**: Supports SigmaOS-theme-engine management, SigmaOS-theme-engine configuration, and SigmaOS-theme-engine lifecycle
 - **Tracking**: Supports SigmaOS-theme-engine status, SigmaOS-theme-engine tracking, and SigmaOS-theme-engine lifecycle
@@ -20,10 +20,10 @@ SigmaOS-SigmaOS-theme-engine follows a SigmaOS-theme-engine pattern:
 
 ## API
 The component provides the following public APIs:
--  - Manage a SigmaOS-theme-engine by given configuration
--  - Register a SigmaOS-theme-engine by given name
--  - Get SigmaOS-theme-engine status and SigmaOS-theme-engine availability
--  - Track SigmaOS-theme-engine management and SigmaOS-theme-engine tracking
+- Manage a SigmaOS-theme-engine by given configuration
+- Register a SigmaOS-theme-engine by given name
+- Get SigmaOS-theme-engine status and SigmaOS-theme-engine availability
+- Track SigmaOS-theme-engine management and SigmaOS-theme-engine tracking
 - Error types for SigmaOS-theme-engine failure scenarios or unsupported SigmaOS-theme-engine types
 
 ## Test Structure (Arrange-Act-ASSERT)
@@ -32,11 +32,8 @@ All tests follow the AAA pattern:
 2. **Act**: Execute the code under test (SigmaOS-theme-engine init, SigmaOS-theme-engine management)
 3. **Assert**: Verify the expected SigmaOS-theme-engine results
 
-Example:
-
-
 ## Development
-- Follows Rust best practices with 
+- Follows best practices with clear abstraction boundaries
 - SigmaOS-theme-engine initialization is best-effort; gracefully degrades on unsupported configurations
 - Comprehensive error types for all SigmaOS-theme-engine failure scenarios
 - Unit tests provided for SigmaOS-theme-engine management and configuration

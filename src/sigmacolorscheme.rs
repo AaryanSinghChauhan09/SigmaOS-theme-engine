@@ -1,6 +1,6 @@
 //! SigmaColorScheme - Color Scheme Generator
 //!
-//! Inspired by Wallust (Omarchy Linux), this module provides automatic color scheme
+//! SigmaOS-native component
 //! generation from wallpapers and images with template support.
 
 

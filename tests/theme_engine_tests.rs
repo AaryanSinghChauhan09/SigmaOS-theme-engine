@@ -1,11 +1,11 @@
 //! Comprehensive tests for SigmaOS-theme-engine (≥ 15 tests).
 
 use sigmaos_theme_engine::{
-    Color, ColorPalette, ThemeRenderer, ThemeError,
-    css::{palette_to_css, CssVariableMap, ColorSchemePreference},
-    icons::{IconTheme, IconThemeRegistry, IconSize},
-    palette::{contrast_ratio, dark_palette_from_accent, generate_tonal_scale, meets_wcag_aa},
+    css::{palette_to_css, ColorSchemePreference, CssVariableMap},
+    icons::{IconSize, IconTheme, IconThemeRegistry},
     load_theme,
+    palette::{contrast_ratio, dark_palette_from_accent, generate_tonal_scale, meets_wcag_aa},
+    Color, ColorPalette, ThemeError, ThemeRenderer,
 };
 use std::path::PathBuf;
 
@@ -44,7 +44,10 @@ fn test_css_block_format() {
 
 #[test]
 fn test_color_scheme_preference_default() {
-    assert_eq!(ColorSchemePreference::default(), ColorSchemePreference::Dark);
+    assert_eq!(
+        ColorSchemePreference::default(),
+        ColorSchemePreference::Dark
+    );
 }
 
 // ── Icon theming ──────────────────────────────────────────────────────────────

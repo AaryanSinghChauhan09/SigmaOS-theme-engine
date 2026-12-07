@@ -3,7 +3,6 @@
 //! SigmaOS-native component
 //! generation from wallpapers and images with template support.
 
-
 extern crate alloc;
 use alloc::collections::BTreeMap;
 use alloc::string::String;

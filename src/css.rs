@@ -3,8 +3,8 @@
 //! Maps semantic design tokens to CSS custom property strings that can be
 //! injected into a GTK4 CSS provider.
 
-use std::collections::HashMap;
 use crate::ColorPalette;
+use std::collections::HashMap;
 
 /// A CSS variable map: `--token-name -> value`.
 #[derive(Debug, Default, Clone)]
@@ -13,7 +13,9 @@ pub struct CssVariableMap {
 }
 
 impl CssVariableMap {
-    pub fn new() -> Self { Self::default() }
+    pub fn new() -> Self {
+        Self::default()
+    }
 
     /// Insert a CSS variable (key should include the `--` prefix).
     pub fn set(&mut self, key: impl Into<String>, value: impl Into<String>) {
@@ -24,12 +26,18 @@ impl CssVariableMap {
         self.vars.get(key).map(String::as_str)
     }
 
-    pub fn len(&self) -> usize { self.vars.len() }
-    pub fn is_empty(&self) -> bool { self.vars.is_empty() }
+    pub fn len(&self) -> usize {
+        self.vars.len()
+    }
+    pub fn is_empty(&self) -> bool {
+        self.vars.is_empty()
+    }
 
     /// Render to a `:root { ... }` CSS block.
     pub fn to_css_block(&self) -> String {
-        let mut lines: Vec<String> = self.vars.iter()
+        let mut lines: Vec<String> = self
+            .vars
+            .iter()
             .map(|(k, v)| format!("  {}: {};", k, v))
             .collect();
         lines.sort();
@@ -56,5 +64,7 @@ pub enum ColorSchemePreference {
 }
 
 impl Default for ColorSchemePreference {
-    fn default() -> Self { Self::Dark }
+    fn default() -> Self {
+        Self::Dark
+    }
 }

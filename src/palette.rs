@@ -8,16 +8,20 @@ use crate::Color;
 /// Generate a 5-step tonal scale from a base accent color.
 /// Returns [lightest, light, base, dark, darkest].
 pub fn generate_tonal_scale(base: Color) -> [Color; 5] {
-    let lighten = |c: u8, amount: i16| -> u8 {
-        (c as i16 + amount).clamp(0, 255) as u8
-    };
-    let darken = |c: u8, amount: i16| -> u8 {
-        (c as i16 - amount).clamp(0, 255) as u8
-    };
+    let lighten = |c: u8, amount: i16| -> u8 { (c as i16 + amount).clamp(0, 255) as u8 };
+    let darken = |c: u8, amount: i16| -> u8 { (c as i16 - amount).clamp(0, 255) as u8 };
 
     [
-        Color::rgb(lighten(base.r, 80), lighten(base.g, 80), lighten(base.b, 80)),
-        Color::rgb(lighten(base.r, 40), lighten(base.g, 40), lighten(base.b, 40)),
+        Color::rgb(
+            lighten(base.r, 80),
+            lighten(base.g, 80),
+            lighten(base.b, 80),
+        ),
+        Color::rgb(
+            lighten(base.r, 40),
+            lighten(base.g, 40),
+            lighten(base.b, 40),
+        ),
         base,
         Color::rgb(darken(base.r, 40), darken(base.g, 40), darken(base.b, 40)),
         Color::rgb(darken(base.r, 80), darken(base.g, 80), darken(base.b, 80)),
@@ -28,7 +32,11 @@ pub fn generate_tonal_scale(base: Color) -> [Color; 5] {
 pub fn luminance(c: Color) -> f32 {
     let linearize = |v: u8| -> f32 {
         let f = v as f32 / 255.0;
-        if f <= 0.03928 { f / 12.92 } else { ((f + 0.055) / 1.055).powf(2.4) }
+        if f <= 0.03928 {
+            f / 12.92
+        } else {
+            ((f + 0.055) / 1.055).powf(2.4)
+        }
     };
     0.2126 * linearize(c.r) + 0.7152 * linearize(c.g) + 0.0722 * linearize(c.b)
 }

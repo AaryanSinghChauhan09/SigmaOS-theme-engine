@@ -17,7 +17,10 @@ fn dark_theme_alias_loads() {
 #[test]
 fn light_theme_loads() {
     let engine = load_theme("light").expect("light theme must load");
-    let bg = engine.palette.get("background").expect("background must exist");
+    let bg = engine
+        .palette
+        .get("background")
+        .expect("background must exist");
     assert_eq!(bg.r, 255); // white background
 }
 

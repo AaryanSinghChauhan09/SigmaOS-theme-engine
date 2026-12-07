@@ -34,14 +34,25 @@ impl IconTheme {
         self.icons.get(name)
     }
 
-    pub fn icon_count(&self) -> usize { self.icons.len() }
+    pub fn icon_count(&self) -> usize {
+        self.icons.len()
+    }
 }
 
 /// Icon size variants.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum IconSize { Small = 16, Medium = 24, Large = 48, Scalable = 0 }
+pub enum IconSize {
+    Small = 16,
+    Medium = 24,
+    Large = 48,
+    Scalable = 0,
+}
 
-impl Default for IconSize { fn default() -> Self { Self::Medium } }
+impl Default for IconSize {
+    fn default() -> Self {
+        Self::Medium
+    }
+}
 
 /// Registry of icon themes with fallback chain resolution.
 #[derive(Debug, Default)]
@@ -50,7 +61,9 @@ pub struct IconThemeRegistry {
 }
 
 impl IconThemeRegistry {
-    pub fn new() -> Self { Self::default() }
+    pub fn new() -> Self {
+        Self::default()
+    }
 
     pub fn register(&mut self, theme: IconTheme) {
         self.themes.insert(theme.name.clone(), theme);

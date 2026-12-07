@@ -47,7 +47,7 @@ impl CssVariableMap {
 
 /// Convert a `ColorPalette` to a `CssVariableMap` using `--sigma-<token>` naming.
 pub fn palette_to_css(palette: &ColorPalette) -> CssVariableMap {
-    let renderer = crate::ThemeRenderer::default();
+    let renderer = crate::ThemeRenderer;
     let hex_map = renderer.render_css(palette);
     let mut css = CssVariableMap::new();
     for (name, hex) in hex_map {
@@ -57,14 +57,9 @@ pub fn palette_to_css(palette: &ColorPalette) -> CssVariableMap {
 }
 
 /// Dark/light mode indicator.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum ColorSchemePreference {
+    #[default]
     Dark,
     Light,
-}
-
-impl Default for ColorSchemePreference {
-    fn default() -> Self {
-        Self::Dark
-    }
 }

@@ -160,7 +160,7 @@ fn test_color_scheme_palette() {
 fn test_renderer_hex_format_includes_alpha() {
     let mut palette = ColorPalette::default();
     palette.set("surface", Color::rgba(255, 255, 255, 128));
-    let renderer = ThemeRenderer::default();
+    let renderer = ThemeRenderer;
     let css = renderer.render_css(&palette);
     let hex = css.get("surface").unwrap();
     assert_eq!(hex.len(), 9, "expected #RRGGBBAA, got {}", hex);

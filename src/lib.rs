@@ -4,6 +4,7 @@
 //! - Cinnamon themes: <https://github.com/linuxmint/cinnamon>
 
 pub mod css;
+pub mod gtkcss;
 pub mod icons;
 pub mod palette;
 
@@ -163,7 +164,7 @@ impl ThemeEngine {
         Self {
             name: name.into(),
             palette: ColorPalette::default(),
-            renderer: ThemeRenderer::default(),
+            renderer: ThemeRenderer,
         }
     }
 

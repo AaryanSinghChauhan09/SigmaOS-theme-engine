@@ -39,19 +39,73 @@ impl IconTheme {
     }
 }
 
+impl IconTheme {
+    /// Scan an icon theme directory per the XDG icon theme spec.
+    ///
+    /// Reads `index.theme` for Name/Inherits, then indexes every icon
+    /// file under context dirs (`scalable/`, `48x48/`, `symbolic/`, …).
+    /// Icon name = filename without extension.
+    pub fn scan(dir: &std::path::Path) -> Result<Self, String> {
+        if !dir.is_dir() {
+            return Err(format!("not a directory: {}", dir.display()));
+        }
+        let index = dir.join("index.theme");
+        let mut theme = IconTheme::new(
+            dir.file_name()
+                .map(|n| n.to_string_lossy().into_owned())
+                .unwrap_or_default(),
+        );
+        if let Ok(text) = std::fs::read_to_string(&index) {
+            let mut section = String::new();
+            for line in text.lines() {
+                let line = line.trim();
+                if line.starts_with('[') && line.ends_with(']') {
+                    section = line[1..line.len() - 1].to_string();
+                    continue;
+                }
+                let Some((k, v)) = line.split_once('=') else {
+                    continue;
+                };
+                let v = v.trim();
+                match (section.as_str(), k.trim()) {
+                    ("Icon Theme", "Name") => theme.name = v.to_string(),
+                    ("Icon Theme", "Inherits") => {
+                        theme.parents = v.split(',').map(|s| s.trim().to_string()).collect();
+                    }
+                    _ => {}
+                }
+            }
+        }
+        // Index icon files in context subdirs (any depth ≤ 3).
+        fn walk(dir: &std::path::Path, depth: usize, theme: &mut IconTheme) {
+            if depth > 3 {
+                return;
+            }
+            let Ok(entries) = std::fs::read_dir(dir) else {
+                return;
+            };
+            for e in entries.flatten() {
+                let p = e.path();
+                if p.is_dir() {
+                    walk(&p, depth + 1, theme);
+                } else if let Some(name) = p.file_stem().and_then(|s| s.to_str()) {
+                    theme.icons.entry(name.to_string()).or_insert(p);
+                }
+            }
+        }
+        walk(dir, 0, &mut theme);
+        Ok(theme)
+    }
+}
+
 /// Icon size variants.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum IconSize {
     Small = 16,
+    #[default]
     Medium = 24,
     Large = 48,
     Scalable = 0,
-}
-
-impl Default for IconSize {
-    fn default() -> Self {
-        Self::Medium
-    }
 }
 
 /// Registry of icon themes with fallback chain resolution.

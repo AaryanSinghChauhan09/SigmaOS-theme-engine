@@ -24,7 +24,7 @@ fn color_blend_symmetric() {
 fn renderer_produces_hex_string() {
     let mut palette = ColorPalette::default();
     palette.set("bg", Color::rgb(0, 0, 0));
-    let renderer = ThemeRenderer::default();
+    let renderer = ThemeRenderer;
     let css = renderer.render_css(&palette);
     let hex = css.get("bg").expect("bg must be present");
     assert_eq!(hex, "#000000FF");

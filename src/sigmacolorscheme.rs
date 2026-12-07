@@ -268,7 +268,7 @@ impl SigmaColorScheme {
 
     /// Generate config from template
     pub fn generate_config(&self, scheme_id: &str, template_id: &str) -> Option<String> {
-        if let Some(scheme) = self.schemes.get(scheme_id) {
+        if self.schemes.contains_key(scheme_id) {
             if let Some(template) = self.templates.get(template_id) {
                 if template.is_enabled() {
                     // Generate config by substituting colors

@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS Theme Engine — theme rendering and color synthesis.
 //!
 //! Upstream inspiration:

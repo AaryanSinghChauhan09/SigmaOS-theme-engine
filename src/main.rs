@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-theme-engine — theme inspection and color tool.
 //!
 //! Commands:

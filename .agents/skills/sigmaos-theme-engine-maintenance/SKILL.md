@@ -1,6 +1,6 @@
 ---
 name: sigmaos-theme-engine-maintenance
-description: Maintain SigmaOS-theme-engine (system): Theme engine component for SigmaOS
+description: "Maintain SigmaOS-theme-engine (system): Theme engine component for SigmaOS"
 ---
 
 # SigmaOS-theme-engine Maintenance & Parity Skill

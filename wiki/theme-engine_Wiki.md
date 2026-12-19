@@ -1,47 +1,33 @@
 # SigmaOS-theme-engine Component Wiki
 
-## Overview
-SigmaOS-theme-engine provides component for the SigmaOS operating system. It demonstrates the subsystem and integration within the SigmaOS ecosystem, following the principles of clear abstraction and deterministic initialization.
+Theme engine component for SigmaOS
 
-## Principles
-- **Single Responsibility**: Each component has a single well-defined purpose
-- **SigmaOS-theme-engine Abstraction**: Clear abstraction over the component's APIs and functionality
-- **Fail-Fast on SigmaOS-theme-engine Initialization Errors**: Fail-fast principle for initialization errors
-- **Deterministic SigmaOS-theme-engine Setup**: Deterministic initialization and configuration
-- **Clear Abstraction Over SigmaOS-theme-engine APIs**: Well-defined, clear APIs
-- **Composition over Inheritance for SigmaOS-theme-engine extensions**: Use composition patterns for extensions
+## Component contract
 
-## Architecture
-SigmaOS-theme-engine follows a SigmaOS-theme-engine pattern:
-- **SigmaOS-theme-engine Core**: Provides SigmaOS-theme-engine support, SigmaOS-theme-engine management, and SigmaOS-theme-engine tracking
-- **Management**: Supports SigmaOS-theme-engine management, SigmaOS-theme-engine configuration, and SigmaOS-theme-engine lifecycle
-- **Tracking**: Supports SigmaOS-theme-engine status, SigmaOS-theme-engine tracking, and SigmaOS-theme-engine lifecycle
-- **Error Handling**: Fail-fast on invalid SigmaOS-theme-engine configurations or unsupported SigmaOS-theme-engine types
+- **Provides:** component
+- **Depends on:** SigmaOS-system
+- **Maturity:** Implemented
+- **Language:** rust
 
-## API
-The component provides the following public APIs:
-- Manage a SigmaOS-theme-engine by given configuration
-- Register a SigmaOS-theme-engine by given name
-- Get SigmaOS-theme-engine status and SigmaOS-theme-engine availability
-- Track SigmaOS-theme-engine management and SigmaOS-theme-engine tracking
-- Error types for SigmaOS-theme-engine failure scenarios or unsupported SigmaOS-theme-engine types
+## Engineering principles
 
-## Test Structure (Arrange-Act-ASSERT)
-All tests follow the AAA pattern:
-1. **Arrange**: Set up test environment with specific SigmaOS-theme-engine configuration
-2. **Act**: Execute the code under test (SigmaOS-theme-engine init, SigmaOS-theme-engine management)
-3. **Assert**: Verify the expected SigmaOS-theme-engine results
+SigmaOS components follow fleet-wide rules: single responsibility,
+fail-fast errors, secure defaults, SOLID/GRASP, DRY/KISS/YAGNI,
+AAA + FIRST testing, SigmaOS identity only, GPL-3.0-or-later, and
+`#![forbid(unsafe_code)]` outside kernel/driver modules.
 
-## Development
-- Follows best practices with clear abstraction boundaries
-- SigmaOS-theme-engine initialization is best-effort; gracefully degrades on unsupported configurations
-- Comprehensive error types for all SigmaOS-theme-engine failure scenarios
-- Unit tests provided for SigmaOS-theme-engine management and configuration
-- Integration tests for full SigmaOS-theme-engine system with actual SigmaOS-theme-engine integration
+## Development & verification
 
-## TODO
-- Add support for additional SigmaOS-theme-engine types
-- Expand SigmaOS-theme-engine capabilities (SigmaOS-theme-engine features, SigmaOS-theme-engine configurations, SigmaOS-theme-engine tracking)
-- Add lifecycle features (SigmaOS-theme-engine tracking, SigmaOS-theme-engine lifecycle, SigmaOS-theme-engine propagation)
-- Create integration tests with actual SigmaOS-theme-engine systems and SigmaOS-theme-engine integration
-- Implement SigmaOS-theme-engine persistence and SigmaOS-theme-engine state management
+- Run the build/test/lint gates documented in `AGENTS.md` and `README.md`
+  before committing (e.g. `cargo build`, `cargo test`,
+  `cargo clippy -- -D warnings`, `cargo fmt --check` for Rust crates).
+- Agents must read `.agents/skills/sigmaos-theme-engine-maintenance/SKILL.md` before changing code, tests, manifests, or docs.
+
+## See Also
+
+- [Home](Home.md)
+- [SigmaOS connector](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet registry and hub
+
+---
+
+*This page summarizes registry metadata; implementation status is established from the component repository's source, CI, and release evidence.*

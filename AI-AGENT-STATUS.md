@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-theme-engine
 - **Description:** Theme engine component for SigmaOS
-- **Implementation:** Rust crate — 7 source file(s), ~1319 LOC
+- **Implementation:** Rust — 11 source file(s), ~1585 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
 - **Last commit:** docs: sync generated status/readme from fleet state (2026-12-21)
-- **Working tree:** clean
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 

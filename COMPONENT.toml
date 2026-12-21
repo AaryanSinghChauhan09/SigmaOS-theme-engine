@@ -3,7 +3,7 @@ name = "SigmaOS-theme-engine"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "Theme engine component for SigmaOS"
+description = "SigmaOS Theme Engine — theme rendering and color synthesis"
 upstream = []
 
 [contract]

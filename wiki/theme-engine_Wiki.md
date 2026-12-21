@@ -1,6 +1,6 @@
 # SigmaOS-theme-engine Component Wiki
 
-Theme engine component for SigmaOS
+SigmaOS Theme Engine — theme rendering and color synthesis
 
 ## Component contract
 

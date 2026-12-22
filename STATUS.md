@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Theme engine component for SigmaOS
+- **Description:** SigmaOS Theme Engine — theme rendering and color synthesis
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-theme-engine` · Version `0.1.0` · Kind `theme_engine` · Category `Desktop/UI`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

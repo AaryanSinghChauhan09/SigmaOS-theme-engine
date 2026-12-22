@@ -1,6 +1,6 @@
 # SigmaOS-theme-engine
 
-- **Description:** Theme engine component for SigmaOS
+- **Description:** SigmaOS Theme Engine — theme rendering and color synthesis
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 7 source file(s), ~1319 non-empty LOC
 - **Tests:** `tests/` present

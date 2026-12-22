@@ -4,7 +4,7 @@ SigmaOS Theme Engine — theme rendering and color synthesis
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-theme-engine`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
